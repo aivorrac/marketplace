@@ -1,0 +1,21 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+user_login:
+    path: /user/login
+    controller: App\Controller\UserController::login
+    methods: [POST]
+user_register:
+    path: /user/register
+    controller: App\Controller\UserController::create
+    methods: [POST]
+user_logout:
+    path: /user/logout
+    controller: App\Controller\UserController::logout
+    methods: [POST]
+user_me:
+    path: /user/me
+    controller: App\Controller\UserController::me
+    methods: [GET]

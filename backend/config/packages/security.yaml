@@ -1,0 +1,41 @@
+security:
+    enable_authenticator_manager: true
+    
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        login:
+            pattern: ^/user/login
+            stateless: true
+            # json_login:
+            #     check_path: /user/login
+            #     username_path: email
+            #     password_path: password
+            #     success_handler: lexik_jwt_authentication.handler.authentication_success
+            #     failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        public_api:
+            pattern: ^/(user/(login|register|me|exists|logout|{id}))
+            stateless: true
+            security: false
+        api:
+            pattern: ^/
+            stateless: true
+            jwt: ~
+
+
+    access_control:
+        - { path: ^/user/login, roles: PUBLIC_ACCESS }
+    #     - { path: ^/usuari/register, roles: PUBLIC_ACCESS }
+    #     - { path: "^/usuari/{id}", roles: IS_AUTHENTICATED_FULLY, methods: [PUT] }
+    #     - { path: ^/article, roles: PUBLIC_ACCESS, methods: [GET] }
+    #     - { path: "^/resposta/article/{id}", roles: PUBLIC_ACCESS, methods: [GET] }
+    #     - { path: ^/usuari/(login|register|me), roles: PUBLIC_ACCESS }
+    #     - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
